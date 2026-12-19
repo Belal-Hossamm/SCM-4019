@@ -1,0 +1,799 @@
+Commit d88acc129851cf0986fcd0ec6be8f9ad41db5f20 at 2026-12-19T20:56:15.3390675Z
+10.0.302
+  Determining projects to restore...
+  Restored <repo>\Lab\Lab.csproj (in 615 ms).
+  Restored <repo>\Contracts\Contracts.csproj (in 615 ms).
+  Restored <repo>\Credits\Credits.csproj (in 615 ms).
+  Restored <repo>\Rentals\Rentals.csproj (in 615 ms).
+  Contracts -> <repo>\Contracts\bin\Debug\net10.0\Contracts.dll
+  Credits -> <repo>\Credits\bin\Debug\net10.0\Credits.dll
+  Lab -> <repo>\Lab\bin\Debug\net10.0\Lab.dll
+  Rentals -> <repo>\Rentals\bin\Debug\net10.0\Rentals.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.04
+JWT missing
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT malformed
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT expired
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong signature
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong issuer
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong audience
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+WS validation and acknowledgement passed
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <GetAvailabilityResponse xmlns="urn:equipment">
+      <availableCredits>4039</availableCredits>
+    </GetAvailabilityResponse>
+  </s:Body>
+</s:Envelope>
+SOAP 4019-R1 verified 4039
+WS quiet
+REST POST  201 { resourceId = 4019-R1, quantity = 3, rentalDays = 2 }
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <GetAvailabilityResponse xmlns="urn:equipment">
+      <availableCredits>4033</availableCredits>
+    </GetAvailabilityResponse>
+  </s:Body>
+</s:Envelope>
+SOAP 4019-R1 verified 4033
+WS {"transactionId":"a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82","resourceId":"4019-R1","eventType":"created","remainingCapacity":4033}
+REST GET a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200
+SOAP 4019-R1 verified 4033
+WS quiet
+REST PUT a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200 { resourceId = 4019-R1, quantity = 3, rentalDays = 4 }
+SOAP 4019-R1 verified 4027
+WS {"transactionId":"a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4027}
+REST PUT a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 400 { resourceId = 4019-R1, quantity = 3, rentalDays = 5 }
+REST GET a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200
+SOAP 4019-R1 verified 4027
+WS quiet
+REST PUT a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200 { resourceId = 4019-R1, quantity = 2, rentalDays = 1 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4037}
+REST POST  409 { resourceId = 4019-R1, quantity = 1010, rentalDays = 4 }
+REST GET a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 403
+REST GET a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+REST DELETE a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 409
+REST GET a9ca03f3-9117-4e88-8dd5-2a2c8f1b9d82 200
+SOAP 4019-R1 verified 4039
+WS quiet
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <s:Fault>
+      <faultcode>s:Client</faultcode>
+      <faultstring>Unknown equipment</faultstring>
+    </s:Fault>
+  </s:Body>
+</s:Envelope>
+SOAP invalid verified Fault
+REST POST  201 { resourceId = 4019-R1, quantity = 1, rentalDays = 2 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"212458d8-ad2d-4feb-a64a-f65395ca99e7","resourceId":"4019-R1","eventType":"created","remainingCapacity":4037}
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 200 { resourceId = 4019-R1, quantity = 2, rentalDays = 1 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"212458d8-ad2d-4feb-a64a-f65395ca99e7","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4037}
+REST POST  400 { resourceId = 4019-R1, quantity = 0, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = 0, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = -1, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = -1, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1.5, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = 1.5, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 0 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 0 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = -1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = 1, rentalDays = -1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 5 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 5 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 1.5 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 1.5 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 9223372036854775807, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R1, quantity = 9223372036854775807, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 403 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 400 { resourceId = 4019-R2, quantity = 1, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 409 { resourceId = 4019-R1, quantity = 4040, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  409 { resourceId = 4019-R1, quantity = 2147483647, rentalDays = 4 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  404 { resourceId = missing, quantity = 1, rentalDays = 1 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST GET 3879830b-1306-42fc-80cc-22f9d5b6e123 404
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  201 { resourceId = 4019-R2, quantity = 1, rentalDays = 1 }
+SOAP 4019-R2 verified 4043
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE 763936b0-6bfd-4537-95df-dcb873447c09 200
+SOAP 4019-R2 verified 4044
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 212458d8-ad2d-4feb-a64a-f65395ca99e7 503 { resourceId = 4019-R1, quantity = 5, rentalDays = 2 }
+REST GET 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4037
+WS quiet
+gRPC transport outage recovered without process reset
+REST DELETE 212458d8-ad2d-4feb-a64a-f65395ca99e7 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"212458d8-ad2d-4feb-a64a-f65395ca99e7","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+REST POST  409 { resourceId = 4019-R1, quantity = 4040, rentalDays = 1 }
+SOAP 4019-R1 verified 4039
+WS quiet
+REST POST  201 { resourceId = 4019-R1, quantity = 4039, rentalDays = 1, consumedCredits = 0 }
+SOAP 4019-R1 verified 0
+WS {"transactionId":"d7c306e3-5308-442d-baf0-bd35861e7d85","resourceId":"4019-R1","eventType":"created","remainingCapacity":0}
+REST DELETE d7c306e3-5308-442d-baf0-bd35861e7d85 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"d7c306e3-5308-442d-baf0-bd35861e7d85","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+SOAP 4019-R1 verified 4039
+WS quiet
+gRPC NotFound
+gRPC Aborted
+gRPC FailedPrecondition
+gRPC InvalidArgument
+gRPC concurrency: 1 of 12 reserved, retries and resolution verified, R3 restored to 4049
+PASS local
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 462B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.2s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 155B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 9.88kB done
+#5 DONE 0.1s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/6] COPY Directory.Build.props assignment-config.json ./
+#9 DONE 0.1s
+
+#10 [build 4/6] COPY Contracts/ Contracts/
+#10 DONE 0.1s
+
+#11 [build 5/6] COPY Credits/ Credits/
+#11 DONE 0.1s
+
+#12 [build 6/6] RUN dotnet restore Credits --locked-mode && dotnet publish Credits -c Release --no-restore -o /out
+#12 1.536   Determining projects to restore...
+#12 6.141   Restored /src/Credits/Credits.csproj (in 3.78 sec).
+#12 11.60   Restored /src/Contracts/Contracts.csproj (in 9.27 sec).
+#12 17.05   Contracts -> /src/Contracts/bin/Release/net10.0/Contracts.dll
+#12 18.31   Credits -> /src/Credits/bin/Release/net10.0/Credits.dll
+#12 18.40   Credits -> /out/
+#12 DONE 18.5s
+
+#13 [stage-1 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /out .
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:3f4fe064fe0545b4b76f4f03a5d90e647c47509f54e95b294e80e941f8d95504 0.0s done
+#15 exporting config sha256:552a1793ffbdedae3a691f571b9c444701eb140ca81cad6913e6c7e807d48760 0.0s done
+#15 exporting attestation manifest sha256:c6a1a8b4820fbca50bf4feac4b0b596efb202578c99a22c583a81c4d60194ea7
+#15 exporting attestation manifest sha256:c6a1a8b4820fbca50bf4feac4b0b596efb202578c99a22c583a81c4d60194ea7 0.0s done
+#15 exporting manifest list sha256:96a8585c42d37b794bedd76bfef027f5a863a4a68bc9655edd7e276bdccd807c 0.0s done
+#15 naming to docker.io/library/scm-4019-credits:d88acc129851cf0986fcd0ec6be8f9ad41db5f20 done
+#15 unpacking to docker.io/library/scm-4019-credits:d88acc129851cf0986fcd0ec6be8f9ad41db5f20 0.1s done
+#15 DONE 0.5s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 462B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 DONE 0.1s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 155B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+#5 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.1s done
+#5 DONE 0.1s
+
+#6 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.1s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 37.12kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/6] COPY Directory.Build.props assignment-config.json ./
+#9 CACHED
+
+#10 [build 4/6] COPY Contracts/ Contracts/
+#10 CACHED
+
+#11 [build 5/6] COPY Rentals/ Rentals/
+#11 DONE 0.1s
+
+#12 [build 6/6] RUN dotnet restore Rentals --locked-mode && dotnet publish Rentals -c Release --no-restore -o /out
+#12 1.113   Determining projects to restore...
+#12 9.779   Restored /src/Rentals/Rentals.csproj (in 8.22 sec).
+#12 12.34   Restored /src/Contracts/Contracts.csproj (in 10.8 sec).
+#12 17.27   Contracts -> /src/Contracts/bin/Release/net10.0/Contracts.dll
+#12 19.38   Rentals -> /src/Rentals/bin/Release/net10.0/Rentals.dll
+#12 19.46   Rentals -> /out/
+#12 DONE 19.6s
+
+#13 [stage-1 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /out .
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:bdf10bf9e2d0a7ae149adc11eed9f831773190c24fd5efd6f38d12061c35a09d 0.0s done
+#15 exporting config sha256:2f4bfd4f34468db64b753e27a6f13255f2520bbd5974795ab4e9be88e1afe127 0.0s done
+#15 exporting attestation manifest sha256:3e8e1e699f09ff9ae467bc615b0b70508f3d0e308d2930d7cce6ea9b7af97484 0.0s done
+#15 exporting manifest list sha256:d21644056e80656d7ea98537a0237e8abc7ab5fe90b5d627f6d3f113dcbb0e19
+#15 exporting manifest list sha256:d21644056e80656d7ea98537a0237e8abc7ab5fe90b5d627f6d3f113dcbb0e19 0.0s done
+#15 naming to docker.io/library/scm-4019-rentals:d88acc129851cf0986fcd0ec6be8f9ad41db5f20 done
+#15 unpacking to docker.io/library/scm-4019-rentals:d88acc129851cf0986fcd0ec6be8f9ad41db5f20 0.1s done
+#15 DONE 0.6s
+d488bdb5c2095fda184b663ade91d86295f736a285706e273e50e32dd1508d54
+CONTAINER ID   IMAGE                                                       COMMAND                CREATED        STATUS                  PORTS                      NAMES
+366ee5841f90   scm-4019-rentals:d88acc129851cf0986fcd0ec6be8f9ad41db5f20   "dotnet Rentals.dll"   1 second ago   Up Less than a second   127.0.0.1:5019->5019/tcp   fervent_wright
+85b5dcbd89c9   scm-4019-credits:d88acc129851cf0986fcd0ec6be8f9ad41db5f20   "dotnet Credits.dll"   1 second ago   Up 1 second                                        admiring_edison
+JWT missing
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT malformed
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT expired
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong signature
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong issuer
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong audience
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+WS validation and acknowledgement passed
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <GetAvailabilityResponse xmlns="urn:equipment">
+      <availableCredits>4039</availableCredits>
+    </GetAvailabilityResponse>
+  </s:Body>
+</s:Envelope>
+SOAP 4019-R1 verified 4039
+WS quiet
+REST POST  201 { resourceId = 4019-R1, quantity = 3, rentalDays = 2 }
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <GetAvailabilityResponse xmlns="urn:equipment">
+      <availableCredits>4033</availableCredits>
+    </GetAvailabilityResponse>
+  </s:Body>
+</s:Envelope>
+SOAP 4019-R1 verified 4033
+WS {"transactionId":"0420ec2e-9857-4b8f-8bef-d4ba4249cb64","resourceId":"4019-R1","eventType":"created","remainingCapacity":4033}
+REST GET 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200
+SOAP 4019-R1 verified 4033
+WS quiet
+REST PUT 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200 { resourceId = 4019-R1, quantity = 3, rentalDays = 4 }
+SOAP 4019-R1 verified 4027
+WS {"transactionId":"0420ec2e-9857-4b8f-8bef-d4ba4249cb64","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4027}
+REST PUT 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 400 { resourceId = 4019-R1, quantity = 3, rentalDays = 5 }
+REST GET 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200
+SOAP 4019-R1 verified 4027
+WS quiet
+REST PUT 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200 { resourceId = 4019-R1, quantity = 2, rentalDays = 1 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"0420ec2e-9857-4b8f-8bef-d4ba4249cb64","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4037}
+REST POST  409 { resourceId = 4019-R1, quantity = 1010, rentalDays = 4 }
+REST GET 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 403
+REST GET 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"0420ec2e-9857-4b8f-8bef-d4ba4249cb64","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+REST DELETE 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 409
+REST GET 0420ec2e-9857-4b8f-8bef-d4ba4249cb64 200
+SOAP 4019-R1 verified 4039
+WS quiet
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <s:Fault>
+      <faultcode>s:Client</faultcode>
+      <faultstring>Unknown equipment</faultstring>
+    </s:Fault>
+  </s:Body>
+</s:Envelope>
+SOAP invalid verified Fault
+REST POST  201 { resourceId = 4019-R1, quantity = 1, rentalDays = 2 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"4792f060-2c56-406f-82db-45185ae4d4e5","resourceId":"4019-R1","eventType":"created","remainingCapacity":4037}
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 200 { resourceId = 4019-R1, quantity = 2, rentalDays = 1 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"4792f060-2c56-406f-82db-45185ae4d4e5","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4037}
+REST POST  400 { resourceId = 4019-R1, quantity = 0, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = 0, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = -1, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = -1, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1.5, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = 1.5, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 0 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 0 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = -1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = 1, rentalDays = -1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 5 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 5 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 1.5 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 1.5 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 9223372036854775807, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R1, quantity = 9223372036854775807, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 403 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 400 { resourceId = 4019-R2, quantity = 1, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 4792f060-2c56-406f-82db-45185ae4d4e5 409 { resourceId = 4019-R1, quantity = 4040, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  409 { resourceId = 4019-R1, quantity = 2147483647, rentalDays = 4 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  404 { resourceId = missing, quantity = 1, rentalDays = 1 }
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST GET 434ad98d-2b7e-4aa7-9c3d-6d55527b317b 404
+REST GET 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  201 { resourceId = 4019-R2, quantity = 1, rentalDays = 1 }
+SOAP 4019-R2 verified 4043
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE 7d65da87-0a25-4e00-99f0-59678f9b9e77 200
+SOAP 4019-R2 verified 4044
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE 4792f060-2c56-406f-82db-45185ae4d4e5 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"4792f060-2c56-406f-82db-45185ae4d4e5","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+REST POST  409 { resourceId = 4019-R1, quantity = 4040, rentalDays = 1 }
+SOAP 4019-R1 verified 4039
+WS quiet
+REST POST  201 { resourceId = 4019-R1, quantity = 4039, rentalDays = 1, consumedCredits = 0 }
+SOAP 4019-R1 verified 0
+WS {"transactionId":"5f48d4f5-2387-482b-87e1-dc8401e6e3ec","resourceId":"4019-R1","eventType":"created","remainingCapacity":0}
+REST DELETE 5f48d4f5-2387-482b-87e1-dc8401e6e3ec 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"5f48d4f5-2387-482b-87e1-dc8401e6e3ec","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+SOAP 4019-R1 verified 4039
+WS quiet
+PASS docker
+366ee5841f9046e6e46f83b3aa5817152ea0e9cf754cd4576dad454b913e1b3a
+85b5dcbd89c9bd79947652a2ef5aa195f5387e853f7b27f72f53023dfad5dbbf
+scm-4019-e1746178d079436f916c482a1f30125d
+NAME                     STATUS   ROLES           AGE     VERSION
+scm-4019-control-plane   Ready    control-plane   6m25s   v1.37.0
+Image: "scm-4019-credits:d88acc129851cf0986fcd0ec6be8f9ad41db5f20" with ID "sha256:96a8585c42d37b794bedd76bfef027f5a863a4a68bc9655edd7e276bdccd807c" not yet present on node "scm-4019-control-plane", loading...
+Image: "scm-4019-rentals:d88acc129851cf0986fcd0ec6be8f9ad41db5f20" with ID "sha256:d21644056e80656d7ea98537a0237e8abc7ab5fe90b5d627f6d3f113dcbb0e19" not yet present on node "scm-4019-control-plane", loading...
+namespace/scm-4019 created
+configmap/rules created
+secret/signing serverside-applied
+deployment.apps/credits created
+service/credits created
+deployment.apps/rentals created
+service/rentals created
+Waiting for deployment "credits" rollout to finish: 0 of 1 updated replicas are available...
+deployment "credits" successfully rolled out
+Waiting for deployment "rentals" rollout to finish: 0 of 1 updated replicas are available...
+deployment "rentals" successfully rolled out
+NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+credits-789b7db5f9-kfm7n   1/1     Running   0          5s    10.244.0.5   scm-4019-control-plane   <none>           <none>
+rentals-6f94846976-kcwwh   1/1     Running   0          5s    10.244.0.6   scm-4019-control-plane   <none>           <none>
+Replacing the empty service pair before acceptance
+deployment.apps/credits restarted
+deployment.apps/rentals restarted
+Waiting for deployment "credits" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "credits" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "credits" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "credits" rollout to finish: 0 of 1 updated replicas are available...
+deployment "credits" successfully rolled out
+Waiting for deployment "rentals" rollout to finish: 0 of 1 updated replicas are available...
+deployment "rentals" successfully rolled out
+NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+credits-8658fbf788-zxrhg   1/1     Running   0          5s    10.244.0.7   scm-4019-control-plane   <none>           <none>
+rentals-6dd46f7c45-9j4w7   1/1     Running   0          5s    10.244.0.8   scm-4019-control-plane   <none>           <none>
+JWT missing
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT malformed
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT expired
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong signature
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong issuer
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+JWT wrong audience
+REST POST  401 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+WS rejected 401
+SOAP 4019-R1 verified 4039
+WS validation and acknowledgement passed
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <GetAvailabilityResponse xmlns="urn:equipment">
+      <availableCredits>4039</availableCredits>
+    </GetAvailabilityResponse>
+  </s:Body>
+</s:Envelope>
+SOAP 4019-R1 verified 4039
+WS quiet
+REST POST  201 { resourceId = 4019-R1, quantity = 3, rentalDays = 2 }
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <GetAvailabilityResponse xmlns="urn:equipment">
+      <availableCredits>4033</availableCredits>
+    </GetAvailabilityResponse>
+  </s:Body>
+</s:Envelope>
+SOAP 4019-R1 verified 4033
+WS {"transactionId":"ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376","resourceId":"4019-R1","eventType":"created","remainingCapacity":4033}
+REST GET ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200
+SOAP 4019-R1 verified 4033
+WS quiet
+REST PUT ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200 { resourceId = 4019-R1, quantity = 3, rentalDays = 4 }
+SOAP 4019-R1 verified 4027
+WS {"transactionId":"ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4027}
+REST PUT ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 400 { resourceId = 4019-R1, quantity = 3, rentalDays = 5 }
+REST GET ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200
+SOAP 4019-R1 verified 4027
+WS quiet
+REST PUT ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200 { resourceId = 4019-R1, quantity = 2, rentalDays = 1 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4037}
+REST POST  409 { resourceId = 4019-R1, quantity = 1010, rentalDays = 4 }
+REST GET ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 403
+REST GET ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+REST DELETE ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 409
+REST GET ba5fbb74-52f5-4c8d-b1ac-edaf8b7aa376 200
+SOAP 4019-R1 verified 4039
+WS quiet
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <s:Fault>
+      <faultcode>s:Client</faultcode>
+      <faultstring>Unknown equipment</faultstring>
+    </s:Fault>
+  </s:Body>
+</s:Envelope>
+SOAP invalid verified Fault
+REST POST  201 { resourceId = 4019-R1, quantity = 1, rentalDays = 2 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"9f36e274-4289-430e-b7e9-affb0db364ac","resourceId":"4019-R1","eventType":"created","remainingCapacity":4037}
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 200 { resourceId = 4019-R1, quantity = 2, rentalDays = 1 }
+SOAP 4019-R1 verified 4037
+WS {"transactionId":"9f36e274-4289-430e-b7e9-affb0db364ac","resourceId":"4019-R1","eventType":"updated","remainingCapacity":4037}
+REST POST  400 { resourceId = 4019-R1, quantity = 0, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = 0, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = -1, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = -1, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1.5, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = 1.5, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 0 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 0 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = -1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = 1, rentalDays = -1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 5 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 5 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 1, rentalDays = 1.5 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = 1, rentalDays = 1.5 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  400 { resourceId = 4019-R1, quantity = 9223372036854775807, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R1, quantity = 9223372036854775807, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 403 { resourceId = 4019-R1, quantity = 1, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 400 { resourceId = 4019-R2, quantity = 1, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST PUT 9f36e274-4289-430e-b7e9-affb0db364ac 409 { resourceId = 4019-R1, quantity = 4040, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  409 { resourceId = 4019-R1, quantity = 2147483647, rentalDays = 4 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  404 { resourceId = missing, quantity = 1, rentalDays = 1 }
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST GET a8c2d51d-2e60-4d58-9278-8ce581a31e84 404
+REST GET 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4037
+WS quiet
+REST POST  201 { resourceId = 4019-R2, quantity = 1, rentalDays = 1 }
+SOAP 4019-R2 verified 4043
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE 39566774-17e8-4918-90ef-5e912a541f68 200
+SOAP 4019-R2 verified 4044
+SOAP 4019-R1 verified 4037
+WS quiet
+REST DELETE 9f36e274-4289-430e-b7e9-affb0db364ac 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"9f36e274-4289-430e-b7e9-affb0db364ac","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+REST POST  409 { resourceId = 4019-R1, quantity = 4040, rentalDays = 1 }
+SOAP 4019-R1 verified 4039
+WS quiet
+REST POST  201 { resourceId = 4019-R1, quantity = 4039, rentalDays = 1, consumedCredits = 0 }
+SOAP 4019-R1 verified 0
+WS {"transactionId":"5b59a427-da9e-4d2a-b92a-fb9081d80a13","resourceId":"4019-R1","eventType":"created","remainingCapacity":0}
+REST DELETE 5b59a427-da9e-4d2a-b92a-fb9081d80a13 200
+SOAP 4019-R1 verified 4039
+WS {"transactionId":"5b59a427-da9e-4d2a-b92a-fb9081d80a13","resourceId":"4019-R1","eventType":"cancelled","remainingCapacity":4039}
+SOAP 4019-R1 verified 4039
+WS quiet
+PASS kubernetes
+PASS pipeline

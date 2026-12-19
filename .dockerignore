@@ -1,0 +1,10 @@
+**
+!Directory.Build.props
+!assignment-config.json
+!Contracts/**
+!Credits/**
+!Rentals/**
+**/obj
+**/bin
+.local
+.git

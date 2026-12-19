@@ -1,0 +1,9 @@
+{
+  "assignmentNumber": 4019,
+  "project": "Equipment",
+  "initialCapacity": 4039,
+  "resources": {"4019-R1": 4039, "4019-R2": 4044, "4019-R3": 4049},
+  "minDays": 1,
+  "maxDays": 4,
+  "creditRule": "quantity * rentalDays"
+}

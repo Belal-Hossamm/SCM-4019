@@ -3,6 +3,7 @@ package equipment;
 option csharp_namespace = "Equipment";
 
 service Credits {
+  rpc ResolveOperation (Change) returns (Balance);
   rpc GetAvailability (Resource) returns (Balance);
   rpc ReserveCredits (Change) returns (Balance);
   rpc AdjustCredits (Change) returns (Balance);

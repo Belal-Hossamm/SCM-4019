@@ -1,0 +1,21 @@
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:s="http://schemas.xmlsoap.org/wsdl/soap/"
+ xmlns:t="urn:equipment" xmlns:x="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:equipment">
+ <types><x:schema targetNamespace="urn:equipment" elementFormDefault="qualified">
+  <x:element name="GetAvailability"><x:complexType><x:sequence>
+   <x:element name="resourceId" type="x:string"/>
+  </x:sequence></x:complexType></x:element>
+  <x:element name="GetAvailabilityResponse"><x:complexType><x:sequence>
+   <x:element name="availableCredits" type="x:int"/>
+  </x:sequence></x:complexType></x:element>
+ </x:schema></types>
+ <message name="Query"><part name="parameters" element="t:GetAvailability"/></message>
+ <message name="Result"><part name="parameters" element="t:GetAvailabilityResponse"/></message>
+ <portType name="Availability"><operation name="GetAvailability"><input message="t:Query"/><output message="t:Result"/></operation></portType>
+ <binding name="Http" type="t:Availability">
+  <s:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+  <operation name="GetAvailability"><s:operation soapAction="urn:equipment/GetAvailability"/>
+   <input><s:body use="literal"/></input><output><s:body use="literal"/></output>
+  </operation>
+ </binding>
+ <service name="Equipment"><port name="Availability" binding="t:Http"><s:address location="http://127.0.0.1:5019/soap"/></port></service>
+</definitions>

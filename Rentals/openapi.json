@@ -1,0 +1,548 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Equipment rentals",
+    "version": "1.0",
+    "description": "Generate User or Administrator JWT with scripts/token.ps1 and send Authorization: Bearer <token>."
+  },
+  "security": [
+    {
+      "jwt": []
+    }
+  ],
+  "paths": {
+    "/rentals": {
+      "post": {
+        "summary": "Create a rental",
+        "responses": {
+          "201": {
+            "description": "Create a rental",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rental"
+                },
+                "example": {
+                  "transactionId": "b529d756-97f8-4421-9791-a93a7d259d2b",
+                  "resourceId": "4019-R1",
+                  "quantity": 3,
+                  "rentalDays": 2,
+                  "consumedCredits": 6,
+                  "status": "active",
+                  "createdAt": "2026-12-01T12:00:00Z",
+                  "updatedAt": "2026-12-01T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid quantity, duration, JSON or equipment change",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 400,
+                  "title": "Invalid quantity, duration, JSON or equipment change"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid JWT",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 401,
+                  "title": "Missing or invalid JWT"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown rental or resource",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 404,
+                  "title": "Unknown rental or resource"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Insufficient credits or rental already cancelled",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 409,
+                  "title": "Insufficient credits or rental already cancelled"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 415,
+                  "title": "JSON required"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Credit outcome unknown. Recheck before retrying.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 503,
+                  "title": "Credit outcome unknown. Recheck before retrying."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "resourceId",
+                  "quantity",
+                  "rentalDays"
+                ],
+                "properties": {
+                  "resourceId": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "rentalDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                }
+              },
+              "example": {
+                "resourceId": "4019-R1",
+                "quantity": 3,
+                "rentalDays": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rentals/{id}": {
+      "get": {
+        "summary": "Read an active or cancelled rental",
+        "responses": {
+          "200": {
+            "description": "Read an active or cancelled rental",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rental"
+                },
+                "example": {
+                  "transactionId": "b529d756-97f8-4421-9791-a93a7d259d2b",
+                  "resourceId": "4019-R1",
+                  "quantity": 3,
+                  "rentalDays": 2,
+                  "consumedCredits": 6,
+                  "status": "active",
+                  "createdAt": "2026-12-01T12:00:00Z",
+                  "updatedAt": "2026-12-01T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid quantity, duration, JSON or equipment change",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 400,
+                  "title": "Invalid quantity, duration, JSON or equipment change"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid JWT",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 401,
+                  "title": "Missing or invalid JWT"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown rental or resource",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 404,
+                  "title": "Unknown rental or resource"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Insufficient credits or rental already cancelled",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 409,
+                  "title": "Insufficient credits or rental already cancelled"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 415,
+                  "title": "JSON required"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Credit outcome unknown. Recheck before retrying.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 503,
+                  "title": "Credit outcome unknown. Recheck before retrying."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "b529d756-97f8-4421-9791-a93a7d259d2b"
+          }
+        ]
+      },
+      "put": {
+        "summary": "Replace quantity and days on the same resource (Administrator)",
+        "responses": {
+          "200": {
+            "description": "Replace quantity and days on the same resource (Administrator)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rental"
+                },
+                "example": {
+                  "transactionId": "b529d756-97f8-4421-9791-a93a7d259d2b",
+                  "resourceId": "4019-R1",
+                  "quantity": 3,
+                  "rentalDays": 2,
+                  "consumedCredits": 6,
+                  "status": "active",
+                  "createdAt": "2026-12-01T12:00:00Z",
+                  "updatedAt": "2026-12-01T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid quantity, duration, JSON or equipment change",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 400,
+                  "title": "Invalid quantity, duration, JSON or equipment change"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid JWT",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 401,
+                  "title": "Missing or invalid JWT"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Administrator required",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 403,
+                  "title": "Administrator required"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown rental or resource",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 404,
+                  "title": "Unknown rental or resource"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Insufficient credits or rental already cancelled",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 409,
+                  "title": "Insufficient credits or rental already cancelled"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 415,
+                  "title": "JSON required"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Credit outcome unknown. Recheck before retrying.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 503,
+                  "title": "Credit outcome unknown. Recheck before retrying."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "b529d756-97f8-4421-9791-a93a7d259d2b"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "quantity",
+                  "rentalDays"
+                ],
+                "properties": {
+                  "resourceId": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "rentalDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                }
+              },
+              "example": {
+                "resourceId": "4019-R1",
+                "quantity": 3,
+                "rentalDays": 2
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel once and restore the current reservation (Administrator)",
+        "responses": {
+          "200": {
+            "description": "Cancel once and restore the current reservation (Administrator)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rental"
+                },
+                "example": {
+                  "transactionId": "b529d756-97f8-4421-9791-a93a7d259d2b",
+                  "resourceId": "4019-R1",
+                  "quantity": 3,
+                  "rentalDays": 2,
+                  "consumedCredits": 6,
+                  "status": "cancelled",
+                  "createdAt": "2026-12-01T12:00:00Z",
+                  "updatedAt": "2026-12-01T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid quantity, duration, JSON or equipment change",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 400,
+                  "title": "Invalid quantity, duration, JSON or equipment change"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid JWT",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 401,
+                  "title": "Missing or invalid JWT"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Administrator required",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 403,
+                  "title": "Administrator required"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown rental or resource",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 404,
+                  "title": "Unknown rental or resource"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Insufficient credits or rental already cancelled",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 409,
+                  "title": "Insufficient credits or rental already cancelled"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 415,
+                  "title": "JSON required"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Credit outcome unknown. Recheck before retrying.",
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "status": 503,
+                  "title": "Credit outcome unknown. Recheck before retrying."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "b529d756-97f8-4421-9791-a93a7d259d2b"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "jwt": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Rental": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "rentalDays": {
+            "type": "integer"
+          },
+          "consumedCredits": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
